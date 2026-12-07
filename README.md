@@ -19,6 +19,8 @@ Every firearm fires through one shared shot routine. No reload sends the step th
 
 The gas mask filter loses frame time times a drain multiplier, which the game keeps at 1. Some story scenes raise it to empty the filter on purpose and lock the player's hands until the filter is changed, so infinite filters only stops the drain while the multiplier is normal and lets those scenes run as written. Spare filters are not used up either way.
 
+Noclip moves the player's capsule directly instead of through the physics, so nothing collides. Moving forward or back follows the camera: the part of the walk velocity along the player's heading is turned onto the camera's view direction, so looking down and moving forward flies down. Moving sideways stays level, and Space and Ctrl still move straight up and down.
+
 Weapons fire while their cooldown is not above zero, and every shot adds the weapon's shot interval to it. Rapid fire halves that interval for the player's weapon, so automatic weapons fire twice as fast and the others are ready for the next shot sooner.
 
 To keep the game from running half-written code, the process is paused for a few microseconds while code is patched (`NtSuspendProcess`).
